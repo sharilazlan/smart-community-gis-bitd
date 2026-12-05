@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BITP3483 Smart Community GIS — GIS for Real-World Community Problems.">
+  <title>Smart Community GIS | BITP3483</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--navy:#214b35;--navy2:#163b2b;--blue:#43865a;--cyan:#8bc99a;--ink:#24352b;--muted:#68796b;--line:#e3e9f0;--pale:#f3f7f1;--white:#fff;--green:#39845a;--gold:#a17a35;--red:#bd5b4b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;background:#f5f7fa;color:var(--ink);font-family:'DM Sans',Arial,sans-serif;font-size:15px;line-height:1.7}.topbar{height:58px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,24px);font-size:12px;letter-spacing:.08em;color:#586d59}.course-label{font-weight:700}.globe{font-size:17px;vertical-align:-2px;margin-right:8px}.dot{color:#a8b4c3;padding:0 7px}.top-link{color:var(--navy);text-decoration:none;font-weight:700}.top-link span{color:var(--blue);font-size:16px;margin-left:7px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(118deg,#163b2b 0%,#28583b 62%,#39764b 100%);color:#fff;padding:68px max(8vw,28px) 58px;min-height:330px}.hero-inner{max-width:1080px;margin:auto;position:relative;z-index:2}.eyebrow,.section-kicker,.cta-kicker{font-size:10px;font-weight:700;letter-spacing:.18em;color:#a6d6a5}.eyebrow-line{display:inline-block;width:26px;height:2px;background:var(--cyan);vertical-align:middle;margin-right:8px}.eyebrow-dot{padding:0 7px;color:#8bc99a}.hero h1{font-family:Manrope,sans-serif;font-size:clamp(32px,4.2vw,49px);line-height:1.14;letter-spacing:-.04em;margin:20px 0 14px;font-weight:800}.hero-subtitle{font-size:14px;color:#dcebdd;letter-spacing:.015em}.hero-subtitle span{color:#a6d6a5;padding:0 6px}.hero-tags{display:flex;gap:9px;margin-top:25px;flex-wrap:wrap}.tag{font-size:11px;font-weight:700;padding:6px 12px;border-radius:30px;background:#ffffff1a;color:#eaf3fc;border:1px solid #ffffff24}.tag-light{background:#fff;color:var(--navy)}.hero-note{font-size:11px;color:#c8ddc8;margin-top:25px}.pulse{display:inline-block;width:7px;height:7px;background:#70d1c5;border-radius:50%;margin-right:8px;box-shadow:0 0 0 4px #70d1c522}.hero-decoration{position:absolute;right:7%;top:0;width:380px;height:100%;opacity:.35}.map-grid{position:absolute;inset:0;background-image:linear-gradient(#b8d9b81a 1px,transparent 1px),linear-gradient(90deg,#b8d9b81a 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(90deg,transparent,#000)}.orbit{position:absolute;border:1px solid #a6d6a570;border-radius:50%;width:270px;height:270px;right:20px;top:30px}.orbit-two{width:190px;height:190px;right:60px;top:70px}.map-pin{position:absolute;color:#b4dfad;font-size:28px}.pin-one{top:66px;right:110px}.pin-two{top:190px;right:265px}
+.page-layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:54px;padding:54px 32px 70px}.side-nav{align-self:start;position:sticky;top:24px;padding:8px 0}.side-title{font-size:10px;font-weight:700;letter-spacing:.16em;color:#899687;margin:0 0 14px 12px}.side-nav>a{display:flex;gap:13px;padding:9px 12px;border-left:2px solid transparent;color:#687b68;text-decoration:none;font-size:12px;transition:.2s}.side-nav>a span{font-weight:600}.side-nav>a:hover,.side-nav>a.active{color:var(--navy);border-left-color:var(--blue);background:#eaf3e9}.side-help{margin-top:28px;padding:17px;background:#eaf3f7;border-radius:9px;font-size:12px;color:#526477}.help-icon{color:#258d9c;font-size:18px}.side-help strong{display:block;color:var(--navy);margin-top:5px}.side-help p{margin:5px 0 0;line-height:1.55}
+.content{min-width:0;max-width:900px}.section{margin-bottom:62px}.intro-section{padding:4px 0 0}.section-kicker{color:#548b5a;margin-bottom:8px}.section h2,.final-cta h2{font-family:Manrope,sans-serif;font-size:clamp(23px,2.5vw,29px);line-height:1.25;letter-spacing:-.035em;color:var(--navy);margin:0 0 15px;font-weight:800}.section p{color:#4e5d70;margin:10px 0}.section .lead{font-size:17px;line-height:1.65;color:#34475d}.section-heading{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px}.section-heading h2{margin-bottom:0}.section-number{flex:0 0 42px;height:42px;border-radius:10px;background:#e7f1e6;color:#39734b;display:grid;place-items:center;font-family:Manrope,sans-serif;font-size:15px;font-weight:800}.mission-box{display:flex;gap:16px;padding:20px 22px;background:#eaf3e9;border-left:4px solid #5b9a63;border-radius:0 9px 9px 0;margin-top:22px}.mission-icon{font-size:27px;color:#4b8b56;padding-top:3px}.mission-box strong{color:#173d5c;font-size:13px}.mission-box p{font-size:13px;margin:2px 0 8px;color:#4c604e}.mission-box p:last-child{margin-bottom:0}
+.domain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.domain-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:17px 17px 16px;min-height:150px;transition:transform .2s,border-color .2s,box-shadow .2s}.domain-card:hover{transform:translateY(-3px);border-color:#a8c9a5;box-shadow:0 10px 25px #214b350c}.domain-top{display:flex;align-items:center;justify-content:space-between}.domain-letter{font-family:Manrope,sans-serif;font-size:13px;font-weight:800;color:#477e4d;background:#eaf3e8;border-radius:7px;width:27px;height:27px;display:grid;place-items:center}.domain-icon{font-size:20px;color:#77a977}.domain-card h3{font-size:14px;color:var(--navy);margin:12px 0 5px}.domain-card p{font-size:12px;color:#6a7c69;line-height:1.5;margin:0}.info-strip{display:flex;gap:11px;align-items:flex-start;background:#eff5ec;padding:13px 16px;border-radius:8px;margin-top:17px;color:#506650}.info-strip>span{font-size:18px;color:#5a9160}.info-strip p{font-size:12px;margin:0;line-height:1.6}
+.submission-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}.submission-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:21px;display:flex;flex-direction:column;box-shadow:0 4px 16px #214b3508}.submission-head{display:flex;gap:12px;align-items:center;margin-bottom:15px}.platform-icon{width:40px;height:40px;border-radius:10px;background:#eaf3e9;color:#477e4d;display:grid;place-items:center;font-weight:800;font-size:18px}.moodle-card .platform-icon{background:#edf4e8;color:#668b4c}.small-label{font-size:9px;font-weight:800;letter-spacing:.15em;color:#548b5a}.submission-head h3{font-size:16px;color:var(--navy);margin:1px 0}.visibility{font-size:11px;color:#8290a0}.submission-card ol{padding-left:19px;margin:0 0 15px;color:#596d58;font-size:12px;line-height:1.65}.submission-card li{padding-left:3px;margin-bottom:8px}.submission-card li::marker{color:#548b5a;font-weight:700}.warning-note,.success-note{font-size:11px;line-height:1.6;padding:12px 13px;border-radius:7px;margin:0 0 15px;background:#f7f5e9;color:#71633a;border-left:3px solid #b6a05b}.success-note{background:#edf5e9;color:#426b43;border-left-color:#5d9a60}.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 16px;border-radius:7px;text-decoration:none;font-size:12px;font-weight:700;transition:.2s;margin-top:auto}.button:hover{transform:translateY(-2px);filter:brightness(1.04)}.button span{font-size:16px}.button-padlet{background:#214b35;color:#fff}.button-moodle{background:#397b50;color:#fff}.dual-note{font-size:12px;text-align:center;background:#f2f5f8;padding:13px;border-radius:7px;margin-top:15px;color:#5b705b}
+.requirement-list{margin-top:20px;border-top:1px solid var(--line)}.requirement{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 10px;border-bottom:1px solid var(--line);background:#fff}.req-number{font-family:Manrope,sans-serif;font-size:13px;font-weight:800;color:#4b8051;background:#eef5eb;width:34px;height:34px;border-radius:8px;display:grid;place-items:center}.req-body h3{font-size:13px;color:var(--navy);margin:0 0 2px}.req-body p{font-size:11px;color:#748374;margin:0;line-height:1.5}.req-tags{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.req-tags span{font-size:9px;font-weight:700;border-radius:20px;padding:4px 8px;white-space:nowrap}.tag-public{background:#e9f2fc;color:#47794a}.tag-private{background:#eaf3e7;color:#47784a}
+.example-card{padding:23px 25px;background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:0 5px 18px #214b3508}.example-label{font-size:9px;letter-spacing:.16em;font-weight:800;color:#548b5a}.example-card h3{font-family:Manrope,sans-serif;font-size:19px;line-height:1.4;color:var(--navy);margin:10px 0 18px}.example-field{border-top:1px solid #edf0f4;padding:12px 0;display:grid;grid-template-columns:130px 1fr;gap:14px}.example-field span{font-size:9px;font-weight:800;letter-spacing:.1em;color:#7a8c78;padding-top:3px}.example-field p{font-size:12px;color:#596d58;margin:0}
+.status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 17px}.status-card{padding:18px;border-radius:9px;background:#fff;border:1px solid var(--line)}.status-symbol{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;font-weight:800;font-size:16px}.status-card h3{font-size:12px;letter-spacing:.06em;margin:11px 0 5px}.status-card p{font-size:11px;line-height:1.55;margin:0;color:#6b7d69}.approved .status-symbol{background:#eaf4e7;color:#4d8751}.approved h3{color:#4d8751}.revise .status-symbol{background:#f5f2e4;color:#b17b25}.revise h3{color:#8a783c}.rejected .status-symbol{background:#f7ece9;color:#bd5b4b}.rejected h3{color:#ad5c4c}
+.rubric-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:#fff;margin-top:20px}.rubric-table{width:100%;border-collapse:collapse;font-size:12px}.rubric-table th{background:#214b35;color:#fff;text-align:left;padding:12px 15px;font-size:11px}.rubric-table th:last-child,.rubric-table td:last-child{text-align:center;width:90px}.rubric-table td{padding:11px 15px;border-bottom:1px solid #e8eee5;color:#566579}.rubric-table tr:nth-child(even){background:#f6f8f3}.rubric-table .total-row td{font-weight:800;color:var(--navy);background:#eaf3e9;border-bottom:0}.small-muted{font-size:11px!important;color:#849181!important;margin-top:10px!important}
+.checklist{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 20px}.checklist>div{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #edf0f4}.checklist>div:last-child{border:0}.checklist span{flex:0 0 20px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#eaf4e7;color:#4d8751;font-size:11px;font-weight:800;margin-top:1px}.checklist p{font-size:12px;margin:0;color:#596d58}
+.final-cta{position:relative;overflow:hidden;background:linear-gradient(125deg,#163b2b,#326344);border-radius:14px;padding:38px 34px;text-align:center;color:#fff}.cta-kicker{color:#a6d6a5}.final-cta h2{color:#fff;font-size:30px;margin:10px 0}.final-cta>p{font-size:14px;color:#d5e3ef;line-height:1.7}.final-cta>p strong{color:#fff}.cta-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px 0 18px}.cta-buttons .button{margin:0}.button-moodle{background:#4b8a55}.deadline{font-size:10px;color:#d0e2cf;margin-top:20px}.deadline span{margin-right:5px;color:#a6d6a5}.deadline b{padding:0 5px;color:#8bc99a}footer{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:20px 0 0;margin-top:35px;font-size:9px;letter-spacing:.12em;color:#8995a5;font-weight:700}.back-top{position:fixed;right:22px;bottom:22px;width:40px;height:40px;border:0;border-radius:50%;background:#214b35;color:#fff;font-size:20px;box-shadow:0 5px 18px #163b2b40;cursor:pointer;opacity:0;pointer-events:none;transition:.2s}.back-top.show{opacity:1;pointer-events:auto}
+@media(max-width:900px){.page-layout{grid-template-columns:1fr;gap:20px;padding:35px 24px 55px}.side-nav{position:relative;top:auto;display:flex;overflow-x:auto;gap:3px;padding:0 0 10px;border-bottom:1px solid var(--line)}.side-title,.side-help{display:none}.side-nav>a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent;padding:8px 10px;font-size:11px}.side-nav>a.active{border-bottom-color:var(--blue);background:transparent}.hero-decoration{right:-100px}.content{max-width:none}}
+@media(max-width:640px){body{font-size:14px}.topbar{padding:0 18px;height:52px}.top-link{font-size:9px}.hero{padding:48px 22px 40px;min-height:310px}.hero h1{font-size:33px}.hero-subtitle{font-size:12px;max-width:300px}.hero-decoration{opacity:.16;right:-180px}.page-layout{padding:28px 17px 45px}.domain-grid{grid-template-columns:repeat(2,1fr);gap:9px}.domain-card{padding:13px;min-height:145px}.domain-card h3{font-size:12px}.domain-card p{font-size:11px}.submission-grid{grid-template-columns:1fr}.section{margin-bottom:48px}.section-heading{gap:11px}.section-number{flex-basis:36px;height:36px}.section h2{font-size:23px}.section .lead{font-size:15px}.mission-box{padding:15px;gap:10px}.requirement{grid-template-columns:35px minmax(0,1fr);gap:10px;padding:13px 5px}.req-tags{grid-column:2;justify-content:flex-start}.example-field{grid-template-columns:1fr;gap:4px}.status-grid{grid-template-columns:1fr}.status-card{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center}.status-symbol{grid-row:span 2}.status-card h3{margin:0}.status-card p{grid-column:2}.final-cta{padding:30px 18px}.final-cta h2{font-size:25px}.cta-buttons{flex-direction:column}.cta-buttons .button{width:100%}footer{flex-direction:column} }
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="course-label"><span class="globe">🌍</span> BITP3483 <span class="dot">·</span> GEOGRAPHIC INFORMATION SYSTEMS</div>
+    <a class="top-link" href="#overview">PROJECT BRIEF <span>↘</span></a>
+  </div>
+
+  <header class="hero" id="overview">
+    <div class="hero-inner">
+      <div class="eyebrow"><span class="eyebrow-line"></span> MINI PROJECT <span class="eyebrow-dot">•</span> WEEKS 9–10</div>
+      <h1>Smart Community GIS<br>GIS for Real-World Community Problems</h1>
+      <p class="hero-subtitle">Think Spatially <span>·</span> Investigate Locally <span>·</span> Make an Impact</p>
+      <div class="hero-tags">
+        <span class="tag tag-light">5% Assessment</span>
+        <span class="tag">Weeks 9–10</span>
+        <span class="tag">Group of 5</span>
+      </div>
+      <div class="hero-note"><span class="pulse"></span> Use GIS to understand problems that matter to real communities</div>
+    </div>
+    <div class="hero-decoration" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="map-pin pin-one">⌖</div><div class="map-pin pin-two">⌖</div><div class="map-grid"></div></div>
+  </header>
+
+  <main class="page-layout">
+    <aside class="side-nav" aria-label="Page navigation">
+      <div class="side-title">ON THIS PAGE</div>
+      <a href="#welcome" class="active">01 <span>Challenge</span></a>
+      <a href="#domains">02 <span>Choose a domain</span></a>
+      <a href="#submission">03 <span>How to submit</span></a>
+      <a href="#requirements">04 <span>Proposal requirements</span></a>
+      <a href="#example">05 <span>Example topic</span></a>
+      <a href="#feedback">06 <span>Lecturer feedback</span></a>
+      <a href="#rubric">07 <span>Assessment rubric</span></a>
+      <a href="#reminders">08 <span>Reminders</span></a>
+      <a href="#ready">09 <span>Get started</span></a>
+      <div class="side-help"><span class="help-icon">✦</span><strong>Start with the community.</strong><p>Identify a real local issue, then explore how spatial data and GIS analysis can support better decisions.</p></div>
+    </aside>
+
+    <div class="content">
+      <section class="section intro-section" id="welcome">
+        <div class="section-kicker">YOUR MISSION</div>
+        <h2>Welcome to Your Smart Community Challenge!</h2>
+        <p class="lead">Imagine your team has been appointed as a GIS consultancy to help a local community become <strong>safer, healthier, more accessible and sustainable.</strong></p>
+        <p>Your first mission is to identify <strong>ONE meaningful real-world community problem</strong> and propose how Geographic Information Systems (GIS) can investigate it.</p>
+        <p>Your class will share project ideas on a common <strong>Padlet Proposal Gallery</strong>. Explore other teams' proposals, compare GIS approaches, provide constructive feedback and avoid unnecessary duplication.</p>
+        <div class="mission-box"><div class="mission-icon">⌖</div><div><strong>Your mission</strong><p>Propose a feasible community-based spatial investigation that transforms geographic data into useful information for community decision-making.</p><strong>Remember</strong><p>You are proposing a GIS investigation, not developing a complete software application.</p></div></div>
+      </section>
+
+      <section class="section" id="domains">
+        <div class="section-heading"><span class="section-number">02</span><div><div class="section-kicker">START WITH A REAL-WORLD ISSUE</div><h2>Choose Your Community GIS Domain</h2></div></div>
+        <p>Select <strong>ONE</strong> domain as the starting point for your proposed investigation. Choose a specific community or study area that your team can reasonably investigate.</p>
+        <div class="domain-grid">
+          <article class="domain-card"><div class="domain-top"><span class="domain-letter">A</span><span class="domain-icon">↗</span></div><h3>Mobility &amp; Accessibility</h3><p>Public transport access, pedestrian connectivity, road accessibility and travel distance</p></article>
+          <article class="domain-card"><div class="domain-top"><span class="domain-letter">B</span><span class="domain-icon">♧</span></div><h3>Environment &amp; Flood Risk</h3><p>Flood-prone areas, drainage, pollution, green spaces and environmental conditions</p></article>
+          <article class="domain-card"><div class="domain-top"><span class="domain-letter">C</span><span class="domain-icon">✚</span></div><h3>Public Facilities &amp; Healthcare</h3><p>Clinics, schools, parks, community halls and access to public amenities</p></article>
+          <article class="domain-card"><div class="domain-top"><span class="domain-letter">D</span><span class="domain-icon">⌖</span></div><h3>Community Safety</h3><p>Street lighting, emergency access, reported incident patterns and safety coverage</p></article>
+          <article class="domain-card"><div class="domain-top"><span class="domain-letter">E</span><span class="domain-icon">♻</span></div><h3>Waste Management &amp; Cleanliness</h3><p>Waste collection coverage, disposal facilities and illegal dumping locations</p></article>
+          <article class="domain-card"><div class="domain-top"><span class="domain-letter">F</span><span class="domain-icon">⌂</span></div><h3>Urban &amp; Community Planning</h3><p>Land use, housing growth, development patterns and neighbourhood services</p></article>
+        </div>
+        <div class="info-strip"><span>ⓘ</span><p>Your team must formulate its own specific project title and spatial investigation questions. Similar domains are allowed, but projects must have distinct questions, study areas or analytical approaches. Select a study area and datasets that are feasible to access.</p></div>
+      </section>
+
+      <section class="section" id="submission">
+        <div class="section-heading"><span class="section-number">03</span><div><div class="section-kicker">TWO SUBMISSIONS · ONE PROJECT</div><h2>How to Submit Your Topic Proposal</h2></div></div>
+        <p>Share only Sections 01–03 on Padlet so classmates can check for topic overlap. Submit the full Sections 01–09 proposal document privately in Moodle for the 5% assessment.</p>
+        <div class="submission-grid">
+          <article class="submission-card padlet-card">
+            <div class="submission-head"><span class="platform-icon">P</span><div><span class="small-label">PART A</span><h3>Padlet Topic Registration</h3><span class="visibility">Visible to classmates</span></div></div>
+            <ol>
+              <li>Open the Padlet gallery using the button below and review existing project topics.</li>
+              <li>Read the <strong>00 — START HERE | Proposal Template</strong> for guidance on Sections 01–03.</li>
+              <li>Create <strong>ONE post per team</strong> under your chosen Community GIS domain (A–F).</li>
+              <li>Set the <strong>Subject</strong> to <strong>Team XX — Proposed Project Title</strong>.</li>
+              <li>Complete the three required Padlet fields: <strong>01 Team Information, 02 Community Problem, and 03 GIS Investigation Questions.</strong></li>
+              <li>Read other teams' topics to avoid substantially identical problems; provide constructive comments on at least <strong>TWO</strong> posts.</li>
+            </ol>
+            <div class="warning-note">Do not attach your full proposal to Padlet. Other teams only need to see your team information, community problem and GIS investigation questions.</div>
+            <a class="button button-padlet" href="https://padlet.com/sharilazlan1/01-smart-community-gis-bitd-topic-proposal-gallery-s02640vn8qy5mt4ivn0c" target="_blank" rel="noopener">Open Padlet Topic Gallery <span>↗</span></a>
+          </article>
+          <article class="submission-card moodle-card">
+            <div class="submission-head"><span class="platform-icon">M</span><div><span class="small-label">PART B</span><h3>Detailed Proposal</h3><span class="visibility">Private Moodle group submission</span></div></div>
+            <ol>
+              <li>Prepare <strong>ONE proposal document</strong> covering all <strong>NINE sections (01–09)</strong> listed below.</li>
+              <li>Include spatial data sources, proposed GIS analysis, an IPO concept, expected digital products, and evidence of data availability.</li>
+              <li>Save the complete proposal as <strong>one PDF file</strong>, then use the button below to upload it to the group assignment.</li>
+              <li>Check the lecturer's feedback and revise your proposal or Padlet topic registration when instructed.</li>
+            </ol>
+            <div class="success-note"><strong>Assessment:</strong> The 5% group mark is based on the complete proposal document submitted in Moodle.</div>
+            <a class="button button-moodle" href="https://ulearn-ictm.utem.edu.my/sem1202627_ictm/mod/assign/view.php?id=118537" target="_blank" rel="noopener">Submit Detailed Proposal in Moodle <span>↗</span></a>
+          </article>
+        </div>
+        <div class="dual-note"><strong>Padlet</strong> is for public topic registration (Sections 01–03). <strong>Moodle</strong> is for private PDF group submission (Sections 01–09).</div>
+      </section>
+
+      <section class="section" id="requirements">
+        <div class="section-heading"><span class="section-number">04</span><div><div class="section-kicker">WHAT TO INCLUDE</div><h2>Proposal Requirements: Padlet vs Moodle</h2></div></div>
+        <p><strong>Padlet:</strong> Share Sections 01–03 only. <strong>Moodle:</strong> Submit all nine sections in your private group proposal document.</p>
+        <div class="requirement-list">
+          <article class="requirement"><div class="req-number">01</div><div class="req-body"><h3>Team Information</h3><p>Team number, five members, proposed project title and Community GIS domain.</p></div><div class="req-tags"><span class="tag-public">Padlet</span><span class="tag-private">Moodle</span></div></article>
+          <article class="requirement"><div class="req-number">02</div><div class="req-body"><h3>Community Problem</h3><p>Study area, intended decision-maker and an 80–100-word explanation of the problem and its importance.</p></div><div class="req-tags"><span class="tag-public">Padlet</span><span class="tag-private">Moodle</span></div></article>
+          <article class="requirement"><div class="req-number">03</div><div class="req-body"><h3>GIS Investigation Questions</h3><p>TWO or THREE specific spatial investigation questions.</p></div><div class="req-tags"><span class="tag-public">Padlet</span><span class="tag-private">Moodle</span></div></article>
+          <article class="requirement"><div class="req-number">04</div><div class="req-body"><h3>Proposed Spatial Datasets</h3><p>At least TWO datasets, with geometry types, sources and availability.</p></div><div class="req-tags"><span class="tag-private">Moodle only</span></div></article>
+          <article class="requirement"><div class="req-number">05</div><div class="req-body"><h3>Proposed GIS Analysis</h3><p>At least TWO GIS operations, including ONE meaningful spatial analysis, with justification.</p></div><div class="req-tags"><span class="tag-private">Moodle only</span></div></article>
+          <article class="requirement"><div class="req-number">06</div><div class="req-body"><h3>Input–Process–Output (IPO)</h3><p>Spatial data inputs, proposed GIS processing and expected information outputs; include a simple IPO diagram.</p></div><div class="req-tags"><span class="tag-private">Moodle only</span></div></article>
+          <article class="requirement"><div class="req-number">07</div><div class="req-body"><h3>Expected Digital Products</h3><p>Planned ArcGIS Dashboard map, indicators and chart, and ArcGIS StoryMaps e-journal.</p></div><div class="req-tags"><span class="tag-private">Moodle only</span></div></article>
+          <article class="requirement"><div class="req-number">08</div><div class="req-body"><h3>Expected Decision-Support Outcome</h3><p>How findings could inform community planning, public services or local improvements.</p></div><div class="req-tags"><span class="tag-private">Moodle only</span></div></article>
+          <article class="requirement"><div class="req-number">09</div><div class="req-body"><h3>Data Availability Evidence</h3><p>At least ONE dataset source link, screenshot or sample spatial layer showing feasibility.</p></div><div class="req-tags"><span class="tag-private">Moodle only</span></div></article>
+        </div>
+      </section>
+
+      <section class="section" id="example">
+        <div class="section-heading"><span class="section-number">05</span><div><div class="section-kicker">LEARN FROM AN EXAMPLE</div><h2>Example of a Public Padlet Topic</h2></div></div>
+        <div class="example-card">
+          <div class="example-label">EXAMPLE · PUBLIC FACILITIES &amp; HEALTHCARE</div>
+          <h3>Team 04 — Evaluating Community Access to Public Health Clinics</h3>
+          <div class="example-field"><span>PROBLEM</span><p>Residents in some neighbourhoods may have limited access to nearby public health clinics. This project investigates the spatial accessibility of clinics to identify residential areas that may be underserved.</p></div>
+          <div class="example-field"><span>GIS QUESTIONS</span><p>Which residential areas are within 2 km of a public health clinic? Which neighbourhoods are located beyond this distance?</p></div>
+          <div class="example-field"><span>EXPECTED OUTCOME</span><p>Identify neighbourhoods that may require further investigation into access to public healthcare facilities.</p></div>
+        </div>
+        <div class="info-strip"><span>ⓘ</span><p>This example illustrates a possible topic. In Padlet, share only team information, the community problem and GIS questions; reserve datasets, methods, IPO and digital-product plans for the private Moodle document.</p></div>
+      </section>
+
+      <section class="section" id="feedback">
+        <div class="section-heading"><span class="section-number">06</span><div><div class="section-kicker">REVIEW &amp; IMPROVE</div><h2>Lecturer Feedback and Topic Approval</h2></div></div>
+        <p>Your lecturer will review the complete Moodle proposal and may also comment on the public Padlet topic registration.</p>
+        <div class="status-grid">
+          <article class="status-card approved"><span class="status-symbol">✓</span><h3>APPROVED</h3><p>Your topic, datasets and methods are suitable. You may proceed.</p></article>
+          <article class="status-card revise"><span class="status-symbol">↻</span><h3>REVISE</h3><p>Improve the identified weaknesses and update your existing proposal.</p></article>
+          <article class="status-card rejected"><span class="status-symbol">!</span><h3>NOT APPROVED</h3><p>Your topic is unsuitable or infeasible. Propose an alternative.</p></article>
+        </div>
+        <div class="warning-note"><strong>Important:</strong> Publishing a Padlet post does not mean your project has been approved. Approval and grading are based on lecturer review of the complete Moodle proposal.</div>
+      </section>
+
+      <section class="section" id="rubric">
+        <div class="section-heading"><span class="section-number">07</span><div><div class="section-kicker">HOW YOU WILL BE ASSESSED</div><h2>Assessment Rubric — 5 Marks</h2></div></div>
+        <div class="rubric-table-wrap"><table class="rubric-table"><thead><tr><th>Assessment Criterion</th><th>Marks</th></tr></thead><tbody>
+          <tr><td>Community problem clarity and relevance</td><td>1</td></tr><tr><td>GIS investigation questions</td><td>1</td></tr><tr><td>Spatial dataset suitability and availability</td><td>1</td></tr><tr><td>Proposed GIS methods</td><td>1</td></tr><tr><td>IPO concept and expected digital outputs</td><td>1</td></tr><tr class="total-row"><td>TOTAL</td><td>5</td></tr>
+        </tbody></table></div>
+        <p class="small-muted">The 5% proposal mark is based on the complete nine-section group document submitted privately in Moodle.</p>
+      </section>
+
+      <section class="section" id="reminders">
+        <div class="section-heading"><span class="section-number">08</span><div><div class="section-kicker">BEFORE YOU SUBMIT</div><h2>Important Reminders</h2></div></div>
+        <div class="checklist">
+          <div><span>✓</span><p>Work in a group of FIVE. Submit ONE Padlet post (Sections 01–03) and ONE complete Moodle proposal document (Sections 01–09) per team.</p></div>
+          <div><span>✓</span><p>Every project must address a real-world community spatial problem.</p></div>
+          <div><span>✓</span><p>GIS analysis is compulsory; displaying locations alone is insufficient.</p></div>
+          <div><span>✓</span><p>Choose a realistic study area and confirm that the required spatial datasets are obtainable.</p></div>
+          <div><span>✓</span><p>Read and comment constructively on at least TWO other proposals.</p></div>
+          <div><span>✓</span><p>Check lecturer feedback and revise the detailed proposal and Padlet post where necessary.</p></div>
+          <div><span>✓</span><p>Do not include sensitive community information or unnecessary personal details.</p></div>
+        </div>
+      </section>
+
+      <section class="final-cta" id="ready">
+        <div class="cta-kicker">YOUR NEXT MOVE</div>
+        <h2>Ready to Investigate a<br>Real-World Community Problem?</h2>
+        <p>Think like a Computer Scientist.<br><strong>Investigate like a GIS analyst. Make a difference in the community.</strong></p>
+        <div class="cta-buttons">
+          <a class="button button-padlet" href="https://padlet.com/sharilazlan1/01-smart-community-gis-bitd-topic-proposal-gallery-s02640vn8qy5mt4ivn0c" target="_blank" rel="noopener">Go to Padlet Topic Gallery <span>↗</span></a>
+          <a class="button button-moodle" href="https://ulearn-ictm.utem.edu.my/sem1202627_ictm/mod/assign/view.php?id=118537" target="_blank" rel="noopener">Submit Full Proposal in Moodle <span>↗</span></a>
+        </div>
+        <div class="deadline"><span>◷</span> Padlet topic registration + Moodle detailed proposal <b>·</b> Deadline: End of Week 10 (confirm in ULearn)</div>
+      </section>
+      <footer><span>BITP3483 · GEOGRAPHIC INFORMATION SYSTEMS</span><span>SMART COMMUNITY GIS · PROJECT BRIEF</span></footer>
+    </div>
+  </main>
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+  <script>
+// Lightweight interactions: active section navigation and back-to-top control.
+const navLinks = [...document.querySelectorAll('.side-nav a')];
+const sections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+const backTop = document.getElementById('backTop');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+    }
+  });
+}, { rootMargin: '-18% 0px -68% 0px', threshold: 0 });
+
+sections.forEach(section => observer.observe(section));
+
+window.addEventListener('scroll', () => {
+  backTop.classList.toggle('show', window.scrollY > 500);
+}, { passive: true });
+
+backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+</script>
+</body>
+</html>
